@@ -24,7 +24,20 @@ python -m unittest discover -s tests -v
 python src/descriptors.py --input examples/molecules.csv --out results
 ```
 
-Outputs: descriptors.csv, a molecular structure grid and RDKit version information. Six automated tests check known formulas and descriptors, equivalent SMILES, invalid input, rule-of-five logic and output generation. Results are pending execution verification.
+Outputs: descriptors.csv, a molecular structure grid and RDKit version information. Six automated tests check known formulas and descriptors, equivalent SMILES, invalid input, rule-of-five logic and output generation. All six tests passed and the descriptor table and molecular structure grid were generated in [GitHub Actions run 47268738150](https://github.com/VenusQueen/Computational-Drug-Discovery/actions/runs/47268738150). The initial run failed because equivalent SMILES generated tiny floating-point differences; the corrected test uses numerical tolerance while preserving exact structural checks.
+
+### Verified descriptor results
+
+| Molecule | Molecular weight (Da) | Estimated logP | TPSA (Å²) | HBD | HBA |
+|---|---:|---:|---:|---:|---:|
+| Benzene | 78.114 | 1.6866 | 0.00 | 0 | 0 |
+| Ethanol | 46.069 | -0.0014 | 20.23 | 1 | 1 |
+| Aspirin | 180.159 | 1.3101 | 63.60 | 1 | 3 |
+| Acetaminophen | 151.165 | 1.3506 | 49.33 | 2 | 2 |
+| Caffeine | 194.194 | -1.0293 | 61.82 | 0 | 6 |
+| Benzoic acid | 122.123 | 1.3848 | 37.30 | 1 | 1 |
+
+All six illustrative molecules had zero rule-of-five violations; this does not establish therapeutic suitability or safety. Values are transcribed from the successful execution logs. See [archived descriptors](reports/verified_descriptors.csv).
 
 ## Future independent research
 
