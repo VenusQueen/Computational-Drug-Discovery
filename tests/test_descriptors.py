@@ -16,7 +16,13 @@ class DescriptorTests(unittest.TestCase):
         self.assertEqual(r["formula"],"C6H6")
         self.assertEqual(r["tpsa"],0.)
     def test_equivalent_smiles(self):
-        self.assertEqual(describe("OCC"),describe("CCO"))
+        a,b=describe("OCC"),describe("CCO")
+        self.assertEqual(set(a),set(b))
+        for key in a:
+            if isinstance(a[key],float):
+                self.assertAlmostEqual(a[key],b[key],places=10,msg=key)
+            else:
+                self.assertEqual(a[key],b[key],msg=key)
     def test_invalid(self):
         for s in ("","invalid","CC.O"):
             with self.assertRaises(ValueError):describe(s)
